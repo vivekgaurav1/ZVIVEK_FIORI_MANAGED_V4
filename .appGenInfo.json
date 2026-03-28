@@ -1,0 +1,33 @@
+{
+  "generationParameters": {
+    "generationDate": "Sat Mar 28 2026 00:33:30 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP Cloud)",
+    "metadataFilename": "",
+    "serviceUrl": "https://fa13318e-1cb9-41eb-b81d-1759ca1e28d3.abap.us10.hana.ondemand.com/sap/opu/odata4/sap/zvsb_travel_v4/srvd/sap/zvsd_travel/0001/",
+    "appName": "travel_v4",
+    "appTitle": "Travel App V4",
+    "appDescription": "Travel App managed V4",
+    "appNamespace": "",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.142.7",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.22.0",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "ZVC_BOOKING_M"
+      },
+      {
+        "type": "Navigation Entity",
+        "value": "_Supplement"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```",
+    "valueHelpDownloaded": true
+  }
+}

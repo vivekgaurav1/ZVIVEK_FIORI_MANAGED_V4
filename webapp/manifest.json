@@ -1,0 +1,179 @@
+{
+  "_version": "1.80.0",
+  "sap.app": {
+    "id": "travelv4",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.22.0",
+      "toolsId": "9458efb4-447c-4476-8058-774da1106cb0"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zvsb_travel_v4/srvd/sap/zvsd_travel/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.7",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "travelv4.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZVC_BOOKING_MList",
+          "target": "ZVC_BOOKING_MList"
+        },
+        {
+          "pattern": "ZVC_BOOKING_M({key}):?query:",
+          "name": "ZVC_BOOKING_MObjectPage",
+          "target": "ZVC_BOOKING_MObjectPage"
+        },
+        {
+          "pattern": "ZVC_BOOKING_M({key})/_Supplement({key2}):?query:",
+          "name": "ZVC_BOOKSUPPL_MObjectPage",
+          "target": "ZVC_BOOKSUPPL_MObjectPage"
+        }
+      ],
+      "targets": {
+        "ZVC_BOOKING_MList": {
+          "type": "Component",
+          "id": "ZVC_BOOKING_MList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZVC_BOOKING_M",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZVC_BOOKING_M": {
+                  "detail": {
+                    "route": "ZVC_BOOKING_MObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZVC_BOOKING_MObjectPage": {
+          "type": "Component",
+          "id": "ZVC_BOOKING_MObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZVC_BOOKING_M",
+              "navigation": {
+                "_Supplement": {
+                  "detail": {
+                    "route": "ZVC_BOOKSUPPL_MObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZVC_BOOKSUPPL_MObjectPage": {
+          "type": "Component",
+          "id": "ZVC_BOOKSUPPL_MObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZVC_BOOKING_M/_Supplement"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}
